@@ -1,0 +1,349 @@
+/* =========================
+   Questionário de Perfil
+   ========================= */
+.questionario {
+  margin: 2em auto;
+  max-width: 800px;
+  padding: 2em;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.questionario h1 {
+  text-align: center;
+  color: var(--secondary);
+  margin-bottom: 1em;
+}
+
+.pergunta {
+  margin: 1.5em 0;
+  padding: 1.5em;
+  background: var(--neutral-light);
+  border-radius: 8px;
+}
+
+.pergunta h3 {
+  margin-bottom: 1em;
+  color: #C47A3F;
+}
+
+.opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.opcoes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.opcoes label:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+#btnCalcularPerfil {
+  display: block;
+  margin: 2em auto 0;
+  padding: 0.8em 2em;
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#btnCalcularPerfil:hover {
+  background: #2e7d32;
+}
+
+.resultado-perfil {
+  margin-top: 2em;
+  padding: 1.5em;
+  background: #e8f5e9;
+  border-radius: 8px;
+  text-align: center;
+  display: none;
+}
+
+.resultado-perfil.mostrar {
+  display: block;
+}
+
+/* =========================
+   Antigo FAQ - Perguntas Frequentes
+   ========================= */
+.faq {
+  margin: 6em auto 3em;
+  max-width: 800px;
+  padding: 1em;
+}
+
+.faq-item {
+  margin-bottom: 1em;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 1em;
+  background: var(--secondary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.faq-question:hover {
+  background: var(--neutral-dark);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: var(--neutral-light);
+  padding: 0 1em;
+  border-radius: 6px;
+}
+
+/* =========================
+   CARDS DE PERFIL DE INVESTIDOR
+   ========================= */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+  padding: 3em 2em;
+  flex-wrap: wrap;
+  min-height: 300px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  flex: 1 1 280px;
+  max-width: 300px;
+  text-align: center;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.investment-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e0e0e0;
+  flex: 1 1 280px;
+  max-width: 300px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.investment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.investment-card h3 {
+  color: var(--secondary);
+  margin: 0 0 0.5em 0;
+  font-size: 1.3em;
+  text-align: center;
+}
+
+.investment-card p {
+  margin: 0.3em 0;
+  color: #333;
+  text-align: left;
+}
+
+.investment-card p strong {
+  color: var(--primary);
+}
+
+.investment-section {
+  width: 100%;
+  margin: 2em 0;
+}
+
+.investment-section h3 {
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 1em;
+  font-size: 1.4em;
+}
+
+/* Estilo para os containers dos cards de investimentos */
+.investment-section + div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2em;
+  width: 100%;
+  margin-bottom: 2em;
+}
+
+.investment-title {
+  width: 100%;
+  text-align: center;
+  color: var(--secondary);
+  margin-bottom: 1em;
+  font-size: 1.6em;
+}
+
+.no-data {
+  width: 100%;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 2em;
+  grid-column: 1 / -1;
+}
+
+.card h2 {
+  color: var(--secondary);
+  margin-bottom: 0.5em;
+}
+
+/* =========================
+   GRÁFICOS
+   ========================= */
+.graficos {
+  text-align: center;
+  padding: 3em 2em;
+}
+
+.graficos h2 {
+  margin-bottom: 1em;
+  font-size: 1.6em;
+  color: var(--neutral-dark);
+}
+
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================
+   SELETOR DE PERFIL
+   ========================= */
+.perfil-selector {
+  margin: 1em auto 2em;
+  text-align: center;
+}
+
+.perfil-selector label {
+  font-weight: bold;
+  margin-right: 0.5em;
+}
+
+.perfil-selector select {
+  padding: 0.5em 1em;
+  border-radius: 6px;
+  border: 1px solid var(--neutral-dark);
+  background: #fff;
+  font-size: 1em;
+}
+
+/* =========================
+   RESPONSIVO
+   ========================= */
+@media (max-width: 768px) {
+  .faq {
+    padding: 1em;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    max-width: 90%;
+  }
+
+  .graficos {
+    padding: 2em 1em;
+  }
+
+  .perfil-selector select {
+    width: 80%;
+  }
+}
+
+/* =========================
+   ESTILOS PARA INVESTIMENTOS DINÂMICOS
+   ========================= */
+.investment-title {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--secondary);
+  margin-bottom: 1em;
+}
+
+.investment-section {
+  grid-column: 1 / -1;
+  margin: 1em 0;
+}
+
+.investment-section h3 {
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+
+.investment-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+.investment-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.investment-card h3 {
+  color: var(--secondary);
+  margin: 0 0 0.5em 0;
+  font-size: 1.3em;
+}
+
+.investment-card p {
+  margin: 0.3em 0;
+  color: #333;
+}
+
+.investment-card p strong {
+  color: var(--primary);
+}
+
+.no-data {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 2em;
+}
+

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Oak Finance - Investimentos</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/investimentos.css">
+
+  <!-- Bibliotecas e Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/base.js" defer></script>
+  <script src="js/investimentos.js" defer></script>
+</head>
+<body>
+
+  <!-- =========================
+       Cabeçalho
+  ========================== -->
+  <header>
+    <div class="logo-container">
+      <img src="logoSemFundo.png" alt="Logo Oaksquare" class="logo">
+      <h1 class="company-name"><span>Oak Finance</span></h1>
+    </div>
+
+    <nav class="nav-container">
+      <ul class="nav-links">
+        <li><a href="principal.html" class="nav-link">Início</a></li>
+        <li><a href="planejamento.html" class="nav-link">Planejamento</a></li>
+        <li><a href="investimentos.html" class="nav-link">Investimentos</a></li>
+      </ul>
+
+      <!-- Ícone de usuário (desktop) -->
+      <div class="user-icon">
+        <img id="userAvatar" src="default-user.png" alt="Avatar do usuário">
+      </div>
+
+      <!-- Hamburguer (mobile) -->
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================
+       Overlay e Sidebar
+  ========================== -->
+  <div id="overlay"></div>
+
+  <aside id="userSidebar">
+    <div class="close-btn">&times;</div>
+    <div class="user-info">
+      <h2>Usuário</h2>
+      <img id="profilePic" src="default-user.png" alt="Foto de perfil" class="profile-pic">
+      <p>Nome: Rafael</p>
+      <p>Email: exemplo@oakfinance.com</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="principal.html">Início</a>
+      <a href="planejamento.html">Planejamento</a>
+      <a href="investimentos.html">Investimentos</a>
+      <a href="ajuda.html">Ajuda</a>
+      <a href="#" id="openProfileSettings">Personalizar Perfil</a>
+      <a href="sobre.html">Sobre Oak Finance</a>
+    </nav>
+  </aside>
+
+  <!-- =========================
+       Popup de Personalizar Perfil
+  ========================== -->
+  <div id="profilePopup">
+    <div class="popup-header">
+      <h2>Personalizar Perfil</h2>
+      <span class="close-btn">&times;</span>
+    </div>
+
+    <!-- Trocar foto -->
+    <div class="profile-section">
+      <h3>Foto de Perfil</h3>
+
+      <!-- Preview simples -->
+      <div class="edit-frame">
+        <div class="edit-circle">
+          <img id="editPic" src="default-user.png" alt="Editar imagem">
+        </div>
+      </div>
+
+      <!-- Botão de upload -->
+      <label for="uploadPic" class="upload-btn">Escolher imagem (PNG)</label>
+      <input type="file" id="uploadPic" accept="image/png" hidden>
+
+      <!-- Bloco de enquadramento (apenas preencher/ajustar) -->
+      <div class="crop-wrapper">
+        <h4>Personalizar enquadramento</h4>
+        <div class="crop-options">
+          <label>
+            <input type="radio" name="fitOption" value="cover" checked>
+            <span>Preencher</span>
+          </label>
+          <label>
+            <input type="radio" name="fitOption" value="contain">
+            <span>Ajustar</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Botão aplicar -->
+      <button id="applyImage" class="apply-btn">Aplicar imagem</button>
+
+      <p>Ou escolha uma imagem pré-definida:</p>
+      <div class="preset-pics">
+        <img src="avatar1.png" alt="Avatar 1" class="preset">
+        <img src="avatar2.png" alt="Avatar 2" class="preset">
+        <img src="avatar3.png" alt="Avatar 3" class="preset">
+      </div>
+    </div>
+
+
+
+  </div>
+  <!-- =========================
+       Questionário de Perfil de Investidor
+  ========================== -->
+  <section class="questionario" id="questionarioPerfil">
+    <h1>Simulador de Perfil de Investidor</h1>
+    <p>Responda as perguntas abaixo para descobrir seu perfil de investidor:</p>
+
+    <form id="perfilForm">
+      <div class="pergunta">
+        <h3>1️⃣ Qual é o seu conhecimento sobre investimentos?</h3>
+        <div class="opcoes">
+          <label><input type="radio" name="q1" value="1" required> Nenhum conhecimento</label>
+          <label><input type="radio" name="q1" value="2"> Conhecimento básico</label>
+          <label><input type="radio" name="q1" value="3"> Experiência avançada</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <h3>2️⃣ Como você reagiria a uma queda de 20% nos seus investimentos?</h3>
+        <div class="opcoes">
+          <label><input type="radio" name="q2" value="1" required> Venderia tudo</label>
+          <label><input type="radio" name="q2" value="2"> Esperaria recuperar</label>
+          <label><input type="radio" name="q2" value="3"> Aumentaria meus aportes</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <h3>3️⃣ Qual é o seu objetivo de investimento?</h3>
+        <div class="opcoes">
+          <label><input type="radio" name="q3" value="1" required> Preservação de capital</label>
+          <label><input type="radio" name="q3" value="2"> Crescimento moderado</label>
+          <label><input type="radio" name="q3" value="3"> Alto crescimento (alto risco)</label>
+        </div>
+      </div>
+
+      <div class="pergunta">
+        <h3>4️⃣ Qual horizonte de tempo você planeja manter seus investimentos?</h3>
+        <div class="opcoes">
+          <label><input type="radio" name="q4" value="1" required> Curto prazo (menos de 1 ano)</label>
+          <label><input type="radio" name="q4" value="2"> Médio prazo (1 a 5 anos)</label>
+          <label><input type="radio" name="q4" value="3"> Longo prazo (mais de 5 anos)</label>
+        </div>
+      </div>
+
+      <button type="submit" id="btnCalcularPerfil">Calcular Perfil</button>
+    </form>
+
+    <div id="resultadoPerfil" class="resultado-perfil">
+      <!-- Resultado do perfil será exibido aqui -->
+    </div>
+  </section>
+
+
+  <!-- =========================
+       Cards de investimentos
+  ========================== -->
+  <section class="cards">
+    <!-- Cards de investimentos serão adicionados dinamicamente pelo JavaScript -->
+  </section>
+
+
+  <!-- =========================
+       Rodapé
+  ========================== -->
+<footer>
+  <div class="footer-container">
+    <!-- Coluna 1: Sobre nós -->
+    <div class="footer-section">
+      <h3>Sobre nós</h3>
+      <p>A Oak Finance é uma plataforma dedicada a planejamento financeiro e investimentos inteligentes. Nosso objetivo é ajudar você a tomar decisões seguras e estratégicas.</p>
+      <ul>
+        <li><a href="ajuda.html">Ajuda</a></li>
+        <li><a href="sobre.html">Sobre a Oak Finance</a></li>
+      </ul>
+    </div>
+
+    <!-- Coluna 2: Links rápidos -->
+    <div class="footer-section">
+      <h3>Links rápidos</h3>
+      <ul>
+        <li><a href="principal.html">Início</a></li>
+        <li><a href="planejamento.html">Planejamento</a></li>
+        <li><a href="investimentos.html">Investimentos</a></li>
+      </ul>
+    </div>
+
+    <!-- Coluna 3: Contato -->
+    <div class="footer-section">
+      <h3>Contato</h3>
+      <p>Email: suporte@oakfinance.com</p>
+      <p>Telefone: (51) 99999-9999</p>
+      <p>Endereço: Porto Alegre - RS, Brasil</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Oak Finance. Todos os direitos reservados.</p>
+    <p>Desenvolvido por Rafael, Arthur, Moisés e Daniel</p>
+  </div>
+</footer>
+
+</body>
+</html>
